@@ -190,7 +190,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         controlsWindow = window
         if let button = statusItem?.button {
             button.target = self
-            button.action = #selector(openControlsWindow(_:))
+            button.action = #selector(statusButtonClicked(_:))
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             statusItem?.menu = nil
         }
     }

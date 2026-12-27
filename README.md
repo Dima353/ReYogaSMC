@@ -89,6 +89,10 @@ Screenshots show a Legion 7 16ACHg6 as an example. Other machines expose differe
 
 CPU/GPU sensor plugins are optional; they are not required for hotkeys or battery controls.
 
+### Microphone HUD
+
+Right-click the ReYogaSMC menu bar icon and open **F4 Microphone HUD**. Choose **ReYogaSMC** (default) or **MicHUD (macOS)**. The app remembers the selection and previews the current input mute state when available. Left-click still opens the controls. Both styles are built into the app and require no extra agent or kext update.
+
 ## Installation
 
 Keep a working EFI backup before changing kexts or ACPI tables.

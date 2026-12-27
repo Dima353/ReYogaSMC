@@ -446,6 +446,8 @@
 "Manufacture date" = "Ngày sản xuất";
 "Mapper active. Native firmware/media keys are unchanged." = "Bộ ánh xạ đang hoạt động. Các phím firmware/đa phương tiện gốc được giữ nguyên.";
 "Media keys" = "Phím đa phương tiện";
+"F4 Microphone HUD" = "Hiển thị micro F4";
+"Open ReYogaSMC" = "Mở ReYogaSMC";
 "Mic Mute" = "Tắt tiếng micro";
 "Mic toggle failed!" = "Bật/tắt micro thất bại!";
 "Microphone" = "Micro";

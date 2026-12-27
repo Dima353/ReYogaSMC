@@ -1,5 +1,11 @@
 # Releases
 
+## Unreleased
+
+### Added
+
+- Choose between the ReYogaSMC and macOS-style microphone overlays from the menu bar. The selection persists across launches.
+
 ## 2.2.1
 
 ### Added

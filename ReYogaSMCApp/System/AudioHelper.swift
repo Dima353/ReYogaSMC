@@ -133,7 +133,7 @@ private func currentOutputMute() -> Bool? {
     return scriptHelper(getAudioMutedAS, "Mute")?.booleanValue
 }
 
-private func currentInputMute() -> Bool? {
+func currentInputMute() -> Bool? {
     if let inputDevice = defaultAudioDevice(for: defaultInputDeviceProp),
        let value = try? AudioProperty<UInt32>(device: inputDevice, prop: muteInputVolumeProp).get().get() {
         return value != 0
@@ -251,14 +251,14 @@ class AudioHelper {
                     throw AudioPropertyError.noProperty
                 }
                 if getProperties(service)?["MicMuteLED"] != nil { _ = sendNumber("MicMuteLED", 0, service) }
-                showOSDRes(name, "Unmute", .kMic)
+                MicStyle.show(name, false)
             } else {
                 guard try inputMute.set(1).get() == 1,
                       try inputMute.get().get() == 1 else {
                     throw AudioPropertyError.noProperty
                 }
                 if getProperties(service)?["MicMuteLED"] != nil { _ = sendNumber("MicMuteLED", 2, service) }
-                showOSDRes(name, "Mute", .kMicOff)
+                MicStyle.show(name, true)
             }
         } catch {
             showOSDRes("Mic", "Toggle failed", .kMic)
@@ -313,12 +313,12 @@ func micMuteHelper(_ service: io_service_t, _ name: String) {
         if scriptHelper(String(format: setMicVolumeAS, 0), "MicMute") != nil {
             muteVolume = current.int32Value
             _ = sendNumber("MicMuteLED", 2, service)
-            showOSDRes(name, "Mute", .kMicOff)
+            MicStyle.show(name, true)
         }
     } else {
         if scriptHelper(String(format: setMicVolumeAS, muteVolume), "MicMute") != nil {
             _ = sendNumber("MicMuteLED", 0, service)
-            showOSDRes(name, "Unmute", .kMic)
+            MicStyle.show(name, false)
         }
     }
 }
