@@ -93,6 +93,8 @@ CPU/GPU sensor plugins are optional; they are not required for hotkeys or batter
 
 Right-click the ReYogaSMC menu bar icon and open **F4 Microphone HUD**. Choose **ReYogaSMC** (default) or **MicHUD (macOS)**. The app remembers the selection and previews the current input mute state when available. Left-click still opens the controls. Both styles are built into the app and require no extra agent or kext update.
 
+On the ThinkPad T14 Gen 1 Intel, select Internal Microphone (TGLDmic) as the default input and use the [TGLDmic-T14](https://github.com/Dima353/TGLDmic-T14) d17 HAL with the d16 kext. The standalone MicHUD yields to ReYogaSMC while the app runs. The F4 overlay is independent of fingerprint authentication.
+
 ## Installation
 
 Keep a working EFI backup before changing kexts or ACPI tables.
