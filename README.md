@@ -95,6 +95,18 @@ Right-click the ReYogaSMC menu bar icon and open **F4 Microphone HUD**. Choose *
 
 On the ThinkPad T14 Gen 1 Intel, select Internal Microphone (TGLDmic) as the default input and use the [TGLDmic-T14](https://github.com/Dima353/TGLDmic-T14) d17 HAL with the d16 kext. The standalone MicHUD yields to ReYogaSMC while the app runs. The F4 overlay is independent of fingerprint authentication.
 
+#### Check F4 on the T14
+
+| Running software | Expected feedback during recording |
+| --- | --- |
+| ReYogaSMC with either style selected | One overlay per press, drawn by the app |
+| ReYogaSMC closed, companion MicHUD running | One standalone overlay per LED transition |
+| Both interfaces closed | No overlay. The d17 HAL still follows the microphone LED during capture. |
+
+Start a recording and press F4 twice several seconds apart. Confirm that the LED changes and the recording contains a silent interval. Switch styles and repeat. The macOS style disappears automatically and adds no permanent microphone icon.
+
+If two overlays appear, check Login Items and LaunchAgents for an older YogaSMC app or a second HUD. Use the companion MicHUD version that defers to ReYogaSMC. If the LED changes but audio continues, check the selected input in both macOS and the recording app. Changing the overlay style does not change the audio device.
+
 ## Installation
 
 Keep a working EFI backup before changing kexts or ACPI tables.
